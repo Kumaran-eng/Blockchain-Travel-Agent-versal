@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f3ef" />
+  <title>AgentPay Travel — Autonomous AI Travel &amp; Onchain Guardrails</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-frame">
+    <div class="app-shell home-mode" id="appShell" aria-label="AgentPay Travel workspace">
+      <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+      <!-- Left Navigation Sidebar (4 Focused Views: AI Chat, Payment Limits, Approvals, Transaction Logs) -->
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-head">
+          <a class="brand" href="#home" data-nav="home" aria-label="AgentPay Travel home">
+            <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="brand-text">AgentPay</span>
+          </a>
+          <button class="sidebar-collapse-btn" id="sidebarToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Workspace sections">
+          <div class="nav-group-label">AI &amp; Payments</div>
+          <button class="nav-item" type="button" data-nav="chat">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.7A8.5 8.5 0 1 1 21 12Z"/></svg></span>
+            <span class="nav-label">AI Chat</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="limits">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <span class="nav-label">Payment Limits</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="approvals">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span class="nav-label">Approvals</span>
+            <span class="nav-badge" id="pendingNavBadge" hidden>0</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="logs">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+            <span class="nav-label">Transaction Logs</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-wallet-pill">
+            <span class="mini-label">Allowance Left</span>
+            <strong id="sidebarRemaining">-- TINR</strong>
+          </div>
+          <button class="sidebar-role-chip" type="button" data-nav="home">
+            <span>← All 4 Services</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Column -->
+      <div class="workspace-main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <button class="btn-3d btn-secondary btn-sm" id="homeBackBtn" type="button" data-nav="home" hidden>← Home</button>
+            <div class="page-heading-wrap">
+              <span class="eyebrow top-eyebrow" id="pageEyebrow">AgentPay Travel</span>
+              <h2 class="top-page-title" id="pageTitle">Select a Service</h2>
+            </div>
+          </div>
+
+          <div class="topbar-center">
+            <span class="status-dot" id="agentStatusDot"></span>
+            <span id="agentStatusText">Browser Guardrail Demo Ready</span>
+          </div>
+
+          <div class="topbar-right">
+            <button class="btn-3d btn-secondary btn-sm" type="button" data-nav="wallet" title="Agent & Owner Wallet">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/></svg>
+              <span>Wallet</span>
+            </button>
+            <button class="btn-3d btn-secondary btn-sm" type="button" data-nav="judge" title="Open PS-02 Judge Demo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg>
+              <span>Judge Demo</span>
+            </button>
+            <button class="btn-3d btn-primary btn-sm" id="connectMetamaskBtn" type="button">
+              <span id="metamaskLabel">MetaMask</span>
+            </button>
+            <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Workspace options" title="Workspace options">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+            </button>
+            <div class="menu-popover" id="menuPopover" hidden>
+              <button type="button" data-nav="settings">Settings (Sepolia / Groq Key)</button>
+              <button type="button" id="resetDemoBtn">Reset Demo State</button>
+              <button type="button" id="clearChatBtn">New travel conversation</button>
+              <button type="button" id="copyChatBtn">Copy AI transcript</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="content-viewport" id="contentViewport">
+          <!-- PAGE 0: HOME (4 Boxes: AI Chat, Weather, Rooms, Flights) -->
+          <section class="page-view active" id="page-home" aria-label="AgentPay Travel Services">
+            <div class="home-hub">
+              <div class="welcome-orbit" aria-hidden="true">
+                <span class="orbit-core"></span>
+                <span class="orbit-ring ring-one"></span>
+                <span class="orbit-ring ring-two"></span>
+                <span class="orbit-star star-one">✳</span>
+                <span class="orbit-star star-two">✦</span>
+              </div>
+              <p class="eyebrow">Autonomous Travel &amp; Onchain Payment Guardrails</p>
+              <h1>Where are you<br class="mobile-break" /> travelling next?</h1>
+              <p class="welcome-copy">Choose a service below to start immediately. Supports real Ethereum Sepolia + MetaMask or zero-setup browser guardrail demo.</p>
+
+              <div class="home-four-grid" aria-label="Choose a service">
+                <button class="role-card card-3d" type="button" data-nav="chat">
+                  <span class="role-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.7A8.5 8.5 0 1 1 21 12Z"/></svg></span>
+                  <span><strong>AI Chat</strong><small>Chat, payment limits, approvals &amp; logs</small></span>
+                  <span class="role-arrow" aria-hidden="true">›</span>
+                </button>
+                <button class="role-card card-3d" type="button" data-nav="weather">
+                  <span class="role-symbol food-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3"/></svg></span>
+                  <span><strong>Weather</strong><small>Live Open-Meteo + ₹2 onchain API</small></span>
+                  <span class="role-arrow" aria-hidden="true">›</span>
+                </button>
+                <button class="role-card card-3d" type="button" data-nav="hotels">
+                  <span class="role-symbol hospital-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12M3 14h18"/></svg></span>
+                  <span><strong>Rooms / Hotels</strong><small>Single Bed (₹1,000) &amp; Dual Bed (₹2,000)</small></span>
+                  <span class="role-arrow" aria-hidden="true">›</span>
+                </button>
+                <button class="role-card card-3d" type="button" data-nav="flights">
+                  <span class="role-symbol rescue-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/></svg></span>
+                  <span><strong>Flights / Tickets</strong><small>Search tickets &amp; confirm booking</small></span>
+                  <span class="role-arrow" aria-hidden="true">›</span>
+                </button>
+              </div>
+
+              <div class="home-live-strip">
+                <span>Balance: <strong id="homeBal">--</strong></span>
+                <span>Daily Remaining: <strong id="homeRemain">--</strong></span>
+                <span>Pending Approvals: <strong id="homePend">0</strong></span>
+                <span>Mode: <strong id="homeModeTag">In-Browser Demo</strong></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- PAGE 2: AI CHAT -->
+          <section class="page-view" id="page-chat" aria-label="AI Travel Agent Chat">
+            <div class="chat-workspace">
+              <div class="chat-main-pane card-3d">
+                <div class="conversation" id="conversation" aria-live="polite">
+                  <div class="welcome" id="chatWelcome">
+                    <div class="welcome-orbit" aria-hidden="true">
+                      <span class="orbit-core"></span>
+                      <span class="orbit-ring ring-one"></span>
+                      <span class="orbit-ring ring-two"></span>
+                      <span class="orbit-star star-one">✳</span>
+                      <span class="orbit-star star-two">✦</span>
+                    </div>
+                    <p class="eyebrow">Multi-Agent Travel Concierge</p>
+                    <h1>Where are you<br class="mobile-break" /> travelling next?</h1>
+                    <p class="welcome-copy">Ask me to check weather, flights, hotels, and costs. Every service charge is verified against <code>AgentWallet.sol</code> rules.</p>
+                    <div class="prompt-grid">
+                      <button class="prompt-card card-3d" type="button" data-prompt="I want to travel from Trichy, India, to the USA tomorrow. Check weather, flights and hotel availability.">
+                        <span class="prompt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/></svg></span>
+                        <span><strong>Trichy to USA tomorrow</strong><small>Weather + Flights + Rooms</small></span>
+                        <span class="card-arrow" aria-hidden="true">↗</span>
+                      </button>
+                      <button class="prompt-card card-3d" type="button" data-prompt="Check today and tomorrow weather in Trichy, India.">
+                        <span class="prompt-icon peach" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+                        <span><strong>Weather check (₹2 API)</strong><small>HTTP 402 → Auto-pay &amp; fetch</small></span>
+                        <span class="card-arrow" aria-hidden="true">↗</span>
+                      </button>
+                      <button class="prompt-card card-3d" type="button" data-prompt="Find available hotel rooms in New York, USA.">
+                        <span class="prompt-icon lavender" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12M3 14h18"/></svg></span>
+                        <span><strong>Find hotel rooms</strong><small>Single &amp; Dual Bed rates</small></span>
+                        <span class="card-arrow" aria-hidden="true">↗</span>
+                      </button>
+                      <button class="prompt-card card-3d" type="button" data-prompt="Check my current wallet balance, daily spending limits, and pending approvals.">
+                        <span class="prompt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>
+                        <span><strong>Check payment policies</strong><small>Financial Security Agent</small></span>
+                        <span class="card-arrow" aria-hidden="true">↗</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="message-list" id="messageList"></div>
+                </div>
+
+                <!-- Joined Option Picker + Composer -->
+                <footer class="composer-area">
+                  <div class="quick-replies" id="quickReplies" hidden aria-label="Choose an option">
+                    <div class="picker-heading">
+                      <span id="pickerTitle">Agent action</span>
+                      <span class="picker-badge"><i></i> Choose one</span>
+                    </div>
+                    <div class="quick-reply-options" id="quickReplyOptions"></div>
+                  </div>
+                  <form class="composer" id="chatForm">
+                    <textarea id="messageInput" rows="1" aria-label="Ask AgentPay Travel" placeholder="e.g. I want to travel from Trichy, India, to the USA tomorrow. Check weather, flights and hotel availability."></textarea>
+                    <div class="composer-tools">
+                      <div class="composer-hint"><span class="hint-key">↵</span> to send <span class="hint-divider">·</span> <span class="hint-key">shift ↵</span> new line</div>
+                      <button class="send-button" id="sendButton" type="submit" aria-label="Send message" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/></svg>
+                      </button>
+                    </div>
+                  </form>
+                </footer>
+              </div>
+
+              <aside class="chat-timeline-pane card-3d" aria-label="Agent execution timeline">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Agent Pipeline</p>
+                    <h3>Live Execution</h3>
+                  </div>
+                  <span class="pill-tag" id="timelineStateTag">Idle</span>
+                </div>
+                <ol class="progress-timeline" id="agentTimeline">
+                  <li class="timeline-step" data-step="understand"><span class="step-icon">○</span><div><strong>Understanding travel request</strong><small>Travel Planner Agent</small></div></li>
+                  <li class="timeline-step" data-step="weather"><span class="step-icon">○</span><div><strong>Checking weather</strong><small>Weather Agent · ₹2 API</small></div></li>
+                  <li class="timeline-step" data-step="flights"><span class="step-icon">○</span><div><strong>Searching flights</strong><small>Flight Agent</small></div></li>
+                  <li class="timeline-step" data-step="hotels"><span class="step-icon">○</span><div><strong>Checking hotel availability</strong><small>Hotel Agent</small></div></li>
+                  <li class="timeline-step" data-step="expenses"><span class="step-icon">○</span><div><strong>Calculating total expenses</strong><small>Payment &amp; Security Agents</small></div></li>
+                  <li class="timeline-step" data-step="payment"><span class="step-icon">○</span><div><strong>Requesting payment authorization</strong><small>AgentWallet.sol</small></div></li>
+                </ol>
+                <div class="extracted-trip-card" id="extractedTripBox" hidden>
+                  <p class="eyebrow">Parsed Trip Context</p>
+                  <dl id="extractedTripList"></dl>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- PAGE 3: WEATHER -->
+          <section class="page-view" id="page-weather" aria-label="Weather Forecast">
+            <div class="weather-shell card-3d">
+              <div class="weather-search-bar">
+                <form id="weatherSearchForm" class="weather-form">
+                  <div class="weather-input-group">
+                    <label for="weatherLocationInput">Enter Location</label>
+                    <input id="weatherLocationInput" type="text" value="Trichy, India" placeholder="e.g. Trichy, India or New York, USA" required />
+                  </div>
+                  <button class="btn-3d btn-primary" type="submit" id="weatherFetchBtn">Check Weather (₹2 TINR)</button>
+                </form>
+                <div class="chip-row">
+                  <button class="filter-chip" type="button" data-weather-preset="Trichy, India">India, Trichy</button>
+                  <button class="filter-chip" type="button" data-weather-preset="Musiri, India">Musiri, India</button>
+                  <button class="filter-chip" type="button" data-weather-preset="New York, USA">New York, USA</button>
+                </div>
+              </div>
+
+              <div class="weather-status-banner">
+                <span class="badge-live" id="weatherSourceBadge">Open-Meteo Live Forecast API</span>
+                <span id="weatherTxInfo">Agent pays ₹2 TestINR before unlocking forecast</span>
+              </div>
+
+              <div class="weather-strips">
+                <div class="weather-strip-group">
+                  <div class="strip-heading"><h3>Today</h3><span id="weatherLocationDisplay">Trichy, India</span></div>
+                  <div class="weather-strip card-3d">
+                    <div class="strip-left">
+                      <span class="strip-condition" id="weatherTodayCond">--</span>
+                      <div class="strip-metrics"><span id="weatherTodayRain">Rain: --%</span><span id="weatherTodayWind">Wind: -- km/h</span></div>
+                    </div>
+                    <div class="strip-temp" id="weatherTodayTemp">--°C</div>
+                  </div>
+                </div>
+                <div class="weather-strip-group">
+                  <div class="strip-heading"><h3>Tomorrow</h3><span id="weatherTomorrowDate">Next Day Forecast</span></div>
+                  <div class="weather-strip card-3d">
+                    <div class="strip-left">
+                      <span class="strip-condition" id="weatherTomorrowCond">--</span>
+                      <div class="strip-metrics"><span id="weatherTomorrowRain">Rain: --%</span><span id="weatherTomorrowWind">Wind: -- km/h</span></div>
+                    </div>
+                    <div class="strip-temp" id="weatherTomorrowTemp">--°C</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PAGE 4: FLIGHTS -->
+          <section class="page-view" id="page-flights" aria-label="Flights and Tickets">
+            <div class="panel-card card-3d">
+              <div class="panel-head">
+                <div><p class="eyebrow">Flight Search</p><h3>Search Available Tickets</h3></div>
+                <span class="badge-demo">Mock Flight Provider (Clearly Labelled Demo)</span>
+              </div>
+              <form id="flightSearchForm" class="search-grid-4">
+                <label class="field"><span>Source</span><input id="flightSource" type="text" value="Trichy, India" required /></label>
+                <label class="field"><span>Destination</span><input id="flightDest" type="text" value="USA" required /></label>
+                <label class="field"><span>Departure Date</span><input id="flightDate" type="date" required /></label>
+                <label class="field"><span>Travellers</span><input id="flightTravellers" type="number" min="1" max="9" value="1" required /></label>
+                <div class="search-submit-wrap"><button class="btn-3d btn-primary" type="submit">Search Flights</button></div>
+              </form>
+            </div>
+            <div class="flight-grid" id="flightResultsGrid"></div>
+          </section>
+
+          <!-- PAGE 5: ROOMS / HOTELS -->
+          <section class="page-view" id="page-hotels" aria-label="Rooms and Hotels">
+            <div class="panel-card card-3d">
+              <div class="panel-head">
+                <div><p class="eyebrow">Accommodation Search</p><h3>Available Hotel Rooms</h3></div>
+                <span class="badge-demo">Mock Hotel Provider (Clearly Labelled Demo)</span>
+              </div>
+              <form id="hotelSearchForm" class="search-grid-4">
+                <label class="field"><span>City / Destination</span><input id="hotelCity" type="text" value="New York, USA" required /></label>
+                <label class="field"><span>Check-in Date</span><input id="hotelCheckin" type="date" required /></label>
+                <label class="field"><span>Nights</span><input id="hotelNights" type="number" min="1" max="30" value="1" required /></label>
+                <label class="field"><span>Guests</span><input id="hotelGuests" type="number" min="1" max="6" value="1" required /></label>
+                <div class="search-submit-wrap"><button class="btn-3d btn-primary" type="submit">Search Rooms</button></div>
+              </form>
+            </div>
+            <div class="rooms-showcase-grid" id="hotelResultsGrid"></div>
+          </section>
+
+          <!-- PAGE 6: PAYMENT LIMITS -->
+          <section class="page-view" id="page-limits" aria-label="Payment Limits">
+            <div class="kpi-grid">
+              <article class="kpi-card card-3d accent"><span class="kpi-label">Daily Limit</span><strong class="kpi-value" id="limDaily">--</strong></article>
+              <article class="kpi-card card-3d"><span class="kpi-label">Max Transaction</span><strong class="kpi-value" id="limMaxTx">--</strong></article>
+              <article class="kpi-card card-3d"><span class="kpi-label">Approval Threshold</span><strong class="kpi-value" id="limThreshold">--</strong></article>
+              <article class="kpi-card card-3d"><span class="kpi-label">Spent Today / Remaining</span><strong class="kpi-value" id="limSpentRemain">--</strong></article>
+            </div>
+
+            <div class="two-col-grid">
+              <article class="panel-card card-3d">
+                <div class="panel-head">
+                  <div><p class="eyebrow">Owner Smart Contract Controls</p><h3>Configure Spending Restrictions</h3></div>
+                  <span class="pill-tag" id="contractPauseTag">Active</span>
+                </div>
+                <p class="muted-copy small-gap">Signs via MetaMask when a Sepolia contract is configured, or updates the in-browser guardrail simulator for instant judge demos.</p>
+                <form id="limitsForm" class="stack-form">
+                  <label class="field"><span>Daily Spending Limit (TestINR)</span><input id="inputDailyLimit" type="number" min="1" step="1" required /></label>
+                  <label class="field"><span>Maximum Single Transaction (TestINR)</span><input id="inputMaxTxLimit" type="number" min="1" step="1" required /></label>
+                  <label class="field"><span>Human Approval Threshold (TestINR)</span><input id="inputThreshold" type="number" min="0" step="1" required /></label>
+                  <div class="form-btn-row">
+                    <button class="btn-3d btn-primary" type="submit">Update Limits</button>
+                    <button class="btn-3d btn-danger" type="button" id="togglePauseBtn">Pause Agent Spending</button>
+                  </div>
+                </form>
+              </article>
+
+              <article class="panel-card card-3d">
+                <div class="panel-head"><div><p class="eyebrow">Vendor Allowlist</p><h3>Approved Service Vendors</h3></div></div>
+                <form id="addVendorForm" class="inline-form">
+                  <input id="vendorNameInput" type="text" placeholder="Service name (e.g. Flight API)" required />
+                  <input id="vendorAddressInput" type="text" placeholder="0x... vendor wallet address" required />
+                  <button class="btn-3d btn-primary btn-sm" type="submit">Add Vendor</button>
+                </form>
+                <div class="vendor-list" id="vendorListContainer"></div>
+                <div class="agent-auth-box">
+                  <span class="mini-label">Authorized AI Agent Wallet</span>
+                  <code id="authorizedAgentAddress">--</code>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- PAGE 7: APPROVAL CENTER -->
+          <section class="page-view" id="page-approvals" aria-label="Payment Approval Center">
+            <div class="panel-card card-3d">
+              <div class="panel-head">
+                <div><p class="eyebrow">Human-in-the-Loop Authorization</p><h3>Pending Payment Approvals</h3></div>
+                <button class="btn-3d btn-secondary btn-sm" id="refreshApprovalsBtn" type="button">Refresh Queue</button>
+              </div>
+              <p class="muted-copy">Payments exceeding the approval threshold wait here with ₹0 transferred until Owner approval.</p>
+              <div class="approval-grid" id="approvalCardsContainer"></div>
+            </div>
+          </section>
+
+          <!-- PAGE 8: TRANSACTION LOGS -->
+          <section class="page-view" id="page-logs" aria-label="Transaction Logs">
+            <div class="panel-card card-3d">
+              <div class="panel-head">
+                <div><p class="eyebrow">Verifiable Audit Trail</p><h3>Blockchain &amp; Demo Payment Logs</h3></div>
+                <div class="log-controls">
+                  <input id="logSearchInput" type="search" placeholder="Search service, ID, or tx hash…" />
+                  <select id="logStatusFilter" aria-label="Filter by status">
+                    <option value="all">All Statuses</option>
+                    <option value="successful">Successful</option>
+                    <option value="pending_approval">Pending Approval</option>
+                    <option value="rejected">Rejected</option>
+                  </select>
+                  <button class="btn-3d btn-secondary btn-sm" id="syncChainLogsBtn" type="button">Sync Sepolia Logs</button>
+                </div>
+              </div>
+              <div class="segmented-tabs" id="logTabSwitch">
+                <button class="seg-btn active" type="button" data-log-tab="executed">Executed &amp; Pending Transfers</button>
+                <button class="seg-btn" type="button" data-log-tab="rejected">Rejected / Blocked Requests</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Request ID</th><th>Service</th><th>Vendor Address</th><th>Amount</th><th>Date &amp; Time</th><th>Status</th><th>Tx / Explorer</th>
+                    </tr>
+                  </thead>
+                  <tbody id="logsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- PAGE 9: WALLET -->
+          <section class="page-view" id="page-wallet" aria-label="Wallet Overview">
+            <div class="two-col-grid">
+              <article class="panel-card card-3d">
+                <div class="panel-head">
+                  <div><p class="eyebrow">Web3 Accounts</p><h3>Wallets &amp; Smart Contract</h3></div>
+                  <span class="pill-tag" id="walletNetworkName">Browser Demo</span>
+                </div>
+                <dl class="wallet-dl">
+                  <div><dt>AI Agent Wallet</dt><dd><code id="walletAgentAddr">--</code></dd></div>
+                  <div><dt>Owner Wallet</dt><dd><code id="walletOwnerAddr">--</code></dd></div>
+                  <div><dt>Connected MetaMask</dt><dd><code id="walletConnectedAddr">Not connected</code></dd></div>
+                  <div><dt>AgentWallet Contract (Sepolia)</dt><dd><code id="walletContractAddr">--</code></dd></div>
+                </dl>
+              </article>
+
+              <article class="panel-card card-3d">
+                <div class="panel-head"><div><p class="eyebrow">Balances &amp; Funding</p><h3>Agent Test Funds</h3></div></div>
+                <div class="wallet-balance-stack">
+                  <div class="balance-box"><span>TestINR Token Balance (1 TINR = ₹1)</span><strong id="walletTinrBal">-- TINR</strong></div>
+                  <div class="balance-box"><span>Sepolia ETH Gas Balance</span><strong id="walletEthBal">-- ETH</strong></div>
+                </div>
+                <div class="security-callout">
+                  <strong>Hybrid Vercel Demo Mode</strong>
+                  <p>Connect MetaMask on Sepolia with your deployed <code>AgentWallet.sol</code> address in Settings for live onchain signing, or run the built-in guardrail simulator with zero setup.</p>
+                </div>
+                <div class="form-btn-row" style="margin-top:14px">
+                  <button class="btn-3d btn-primary btn-sm" id="mintTinrBtn" type="button">Top-Up +1,000 TestINR</button>
+                  <button class="btn-3d btn-secondary btn-sm" type="button" data-nav="settings">Configure Sepolia / Groq</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- PAGE 10: JUDGE DEMO -->
+          <section class="page-view" id="page-judge" aria-label="PS-02 Judge Demo">
+            <div class="hero-banner card-3d">
+              <div class="hero-copy">
+                <p class="eyebrow">PS-02 · AI Agents with Onchain Wallets</p>
+                <h1>Interactive Approval Gateways &amp; Guardrails</h1>
+                <p class="muted-copy">Test every core requirement live: HTTP 402 pay-per-request, vendor allowlists, max tx limits, self-approval lock, human MetaMask approval, emergency pause, and audit logs.</p>
+                <div class="hero-actions">
+                  <button class="btn-3d btn-secondary btn-sm" type="button" data-nav="approvals">Open Approval Center</button>
+                  <button class="btn-3d btn-secondary btn-sm" type="button" data-nav="logs">View Audit Logs</button>
+                </div>
+              </div>
+              <div class="chain-meta" style="text-align:right">
+                <span class="pill-tag" id="judgeChainTag">Mode: --</span>
+                <div style="margin-top:8px"><small id="judgeLimitsSummary">--</small></div>
+              </div>
+            </div>
+
+            <article class="panel-card card-3d">
+              <div class="panel-head">
+                <div><p class="eyebrow">Execution Flow</p><h3>Approval Gateway Pipeline</h3></div>
+                <span class="pill-tag" id="gatewayActiveTag">Ready</span>
+              </div>
+              <div class="gateway-pipeline" id="gatewayPipeline">
+                <div class="gw-node" data-gw="request"><span>1</span><strong>Agent Request</strong><small>onlyAgent key</small></div>
+                <div class="gw-arrow">→</div>
+                <div class="gw-node" data-gw="allowlist"><span>2</span><strong>Vendor Allowlist</strong><small>approvedVendors</small></div>
+                <div class="gw-arrow">→</div>
+                <div class="gw-node" data-gw="limits"><span>3</span><strong>Tx &amp; Daily Limits</strong><small>maxTx / dailyLimit</small></div>
+                <div class="gw-arrow">→</div>
+                <div class="gw-node" data-gw="threshold"><span>4</span><strong>Approval Gateway</strong><small>≤₹1k Auto · &gt;₹1k Human</small></div>
+                <div class="gw-arrow">→</div>
+                <div class="gw-node" data-gw="settle"><span>5</span><strong>Settlement</strong><small>TestINR + Audit Log</small></div>
+              </div>
+            </article>
+
+            <div class="judge-cards-grid">
+              <article class="panel-card card-3d">
+                <div class="panel-head"><div><p class="eyebrow">Gateway 1 · Metered API</p><h3>HTTP 402 → Auto-Pay (₹2)</h3></div><span class="status-pill status-successful">Auto-Pay</span></div>
+                <p class="muted-copy">Triggers ₹2 Weather API payment and unlocks real Open-Meteo temperature data automatically.</p>
+                <div class="form-btn-row" style="margin-top:14px"><button class="btn-3d btn-primary btn-sm" type="button" data-judge-test="auto_pay">Run Auto-Pay ₹2</button></div>
+              </article>
+
+              <article class="panel-card card-3d">
+                <div class="panel-head"><div><p class="eyebrow">Gateway 2 · Human-in-the-Loop</p><h3>High-Value Approval (₹1,500)</h3></div><span class="status-pill status-pending_approval">Approval</span></div>
+                <p class="muted-copy">Submits ₹1,500 flight above the ₹1,000 threshold; holds at ₹0 spent until Owner approves or rejects.</p>
+                <div class="form-btn-row" style="margin-top:14px">
+                  <button class="btn-3d btn-primary btn-sm" type="button" data-judge-test="human_approval">Queue ₹1,500</button>
+                  <button class="btn-3d btn-secondary btn-sm" type="button" data-nav="approvals">Approve / Reject</button>
+                </div>
+              </article>
+
+              <article class="panel-card card-3d">
+                <div class="panel-head"><div><p class="eyebrow">Guardrail 3 · Allowlist</p><h3>Rogue Vendor Blocked</h3></div><span class="status-pill status-rejected">Blocked</span></div>
+                <p class="muted-copy">Attempts payment to unlisted <code>0x0000…dEaD</code>. Rejected by allowlist before any token moves.</p>
+                <div class="form-btn-row" style="margin-top:14px"><button class="btn-3d btn-danger btn-sm" type="button" data-judge-test="rogue_vendor">Test Rogue Vendor</button></div>
+              </article>
+
+              <article class="panel-card card-3d">
+                <div class="panel-head"><div><p class="eyebrow">Guardrail 4 · Cap Enforcement</p><h3>Max Tx Limit Blocked (₹2,500)</h3></div><span class="status-pill status-rejected">Blocked</span></div>
+                <p class="muted-copy">Attempts ₹2,500 single payment exceeding ₹2,000 <code>maxTxLimit</code>. Rejected immediately.</p>
+                <div class="form-btn-row" style="margin-top:14px"><button class="btn-3d btn-danger btn-sm" type="button" data-judge-test="over_limit">Test Over-Limit</button></div>
+              </article>
+
+              <article class="panel-card card-3d">
+                <div class="panel-head"><div><p class="eyebrow">Guardrail 5 · Role Isolation</p><h3>Self-Approval Lock</h3></div><span class="status-pill status-rejected">onlyOwner</span></div>
+                <p class="muted-copy">Verifies the AI agent key cannot call <code>approvePayment</code> on its own pending high-value requests.</p>
+                <div class="form-btn-row" style="margin-top:14px"><button class="btn-3d btn-secondary btn-sm" type="button" data-judge-test="self_approve_block">Test Self-Approval Lock</button></div>
+              </article>
+
+              <article class="panel-card card-3d">
+                <div class="panel-head"><div><p class="eyebrow">Guardrail 6 · Circuit Breaker</p><h3>Emergency Pause</h3></div><span class="pill-tag" id="judgePauseBadge">Active</span></div>
+                <p class="muted-copy">Owner can immediately freeze all agent spending (`Pausable`) until explicitly resumed.</p>
+                <div class="form-btn-row" style="margin-top:14px"><button class="btn-3d btn-danger btn-sm" type="button" id="judgePauseToggleBtn">Pause / Resume</button></div>
+              </article>
+            </div>
+
+            <article class="panel-card card-3d">
+              <div class="panel-head"><div><p class="eyebrow">Live Proof Output</p><h3>Execution Result</h3></div></div>
+              <div id="judgePageOutput" class="security-callout"><strong>Ready for Judge Demo</strong><p>Click any test above to inspect live validation and audit logs.</p></div>
+            </article>
+          </section>
+
+          <!-- PAGE 11: SETTINGS -->
+          <section class="page-view" id="page-settings" aria-label="Settings">
+            <div class="two-col-grid">
+              <article class="panel-card card-3d">
+                <div class="panel-head"><div><p class="eyebrow">Sepolia Contract Config</p><h3>Connect Deployed Sepolia Contract</h3></div></div>
+                <p class="muted-copy small-gap">Optional: paste your deployed Sepolia <code>AgentWallet.sol</code> address to sync live Sepolia state and sign Owner approvals via MetaMask.</p>
+                <form id="sepoliaConfigForm" class="stack-form">
+                  <label class="field"><span>Sepolia AgentWallet Address (optional)</span><input id="cfgContractAddr" type="text" placeholder="0x... deployed on Sepolia" /></label>
+                  <label class="field"><span>Sepolia Public RPC URL</span><input id="cfgRpcUrl" type="text" value="https://ethereum-sepolia-rpc.publicnode.com" /></label>
+                  <div class="form-btn-row">
+                    <button class="btn-3d btn-primary btn-sm" type="submit">Save Sepolia Config</button>
+                    <button class="btn-3d btn-secondary btn-sm" type="button" id="clearSepoliaBtn">Use Browser Demo Mode</button>
+                  </div>
+                </form>
+              </article>
+
+              <article class="panel-card card-3d">
+                <div class="panel-head"><div><p class="eyebrow">Optional AI Key (Tab-Only)</p><h3>Live Groq LLM &amp; Reset</h3></div></div>
+                <p class="muted-copy small-gap">Built-in Travel Planner works out of the box. Optionally paste a Groq API key (stored only in your browser's <code>sessionStorage</code>) for live LLM chat.</p>
+                <form id="groqConfigForm" class="stack-form">
+                  <label class="field"><span>Groq API Key (optional, sessionStorage only)</span><input id="cfgGroqKey" type="password" placeholder="gsk_..." /></label>
+                  <div class="form-btn-row">
+                    <button class="btn-3d btn-primary btn-sm" type="submit">Enable Live Groq LLM</button>
+                    <button class="btn-3d btn-danger btn-sm" type="button" id="settingsResetBtn">Reset Demo Data</button>
+                  </div>
+                </form>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Booking Confirmation & Approval Modal -->
+    <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="modal-card card-3d">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow" id="confirmModalEyebrow">Booking Confirmation</p>
+            <h3 id="confirmModalTitle">Confirm Payment Request</h3>
+          </div>
+          <button class="icon-button" id="closeConfirmModal" type="button" aria-label="Close modal">✕</button>
+        </div>
+        <div id="confirmModalBody" class="modal-body"></div>
+        <div class="modal-actions">
+          <button class="btn-3d btn-secondary" id="cancelConfirmModal" type="button">Cancel</button>
+          <button class="btn-3d btn-primary" id="submitConfirmModal" type="button">Confirm &amp; Request Payment</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
